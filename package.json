@@ -7,6 +7,8 @@
   "type": "commonjs",
   "main": "server.js",
   "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
@@ -14,6 +16,7 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "nodemailer": "^6.9.16",
+    "react-scripts": "^5.0.1",
     "sendmail": "^1.6.1"
   }
 }

@@ -1,0 +1,106 @@
+.education {
+  padding: 80px 10px;
+  margin-left: 140px;
+  background-color: rgba(128, 128, 128, 0.101);
+}
+
+.education hr {
+  color: #138781;
+  width: 400px;
+  margin: 10px auto;
+}
+
+.education h2 {
+  font-weight: bold;
+  color: gray;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.timeline {
+  position: relative;
+  margin: 0 auto;
+  padding: 20px 0;
+  max-width: 800px;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 100%;
+  background: #138781;
+  left: 15px;
+  top: 0;
+  z-index: 1;
+}
+
+.timeline-icon {
+  background-color: #138781;
+  color: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  z-index: 2;
+}
+
+.timeline-content {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.timeline-date {
+  font-weight: bold;
+  color: #666;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.timeline-title {
+  font-weight: bold;
+  color: #138781;
+  margin: 0;
+}
+
+.timeline-subtitle {
+  color: #1e1e2c;
+  margin: 5px 0 0;
+}
+
+
+/* ========= DARK MODE ============ */
+
+#dark .education {
+  background-color: rgba(255, 255, 255, 0.095);
+}
+
+
+/* ========================== */
+@media (max-width: 600px) {
+  .education {
+    margin: 0;
+    padding: 0;
+    margin-top: 30px;
+  }
+  .education h2 {
+    padding-top: 20px;
+  }
+  .education hr {
+    width: 280px;
+    margin-bottom: 10px;
+  }
+}

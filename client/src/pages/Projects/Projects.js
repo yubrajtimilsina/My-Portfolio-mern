@@ -1,5 +1,6 @@
 import React from "react";
 import './Projects.css'
+import Book from '../../images/book.png';
 
 const Projects = () => {
     return (
@@ -10,7 +11,7 @@ const Projects = () => {
         </h2>
         <hr />
         <p className="pb-3 text-center">
-        I have developed Digital Dokan, a MERN stack-based e-commerce platform similar to Daraz, featuring user authentication, product search, and payment gateway integration. Additionally, I built a Coffee Shop Website using HTML, CSS, and PHP, offering a responsive design with an online order form and menu display. I also designed a Food Ordering App prototype in Figma
+        I have developed Digital Dokan, a MERN stack-based e-commerce platform similar to Daraz, featuring user authentication, product search, and payment gateway integration. Additionally, I built a Coffee Shop Website using HTML, CSS, and PHP, offering a responsive design with an online order form and menu display. I also designed a Food Ordering App prototype in Figma. Recently, I developed a Book Store app with MERN stack and Khalti/COD payment integration.
         </p>
         {/* Card design */}
         <div className="row" id="ads">
@@ -96,6 +97,46 @@ const Projects = () => {
                </div>
               </div>
              </div>
+
+             <div className="col-md-4">
+  <div className="card rounded">
+    <div className="card-image">
+      <span className="card-notify-badge">Full stack</span>
+      <a 
+        href="https://poetic-pie-463729.netlify.app/" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        <img 
+          src={Book}
+          alt="Book Store" 
+          style={{ width: "100%", height: "200px", objectFit: "cover" }}
+        />
+      </a>
+    </div>
+    <div className="card-image-overly m-auto mt-3">
+      <span className="card-detail-badge">React</span>
+      <span className="card-detail-badge">Node</span>
+      <span className="card-detail-badge">Express</span>
+      <span className="card-detail-badge">MongoDB</span>
+    </div>
+    <div className="card-body text-center">
+      <div className="ad-title m-auto">
+        <h5 className="text-uppercase">Book Store</h5>
+      </div>
+      <a 
+        className="ad-btn" 
+        href="https://github.com/yubrajtimilsina/bookstore" 
+        target="_blank" 
+        rel="noopener noreferrer"
+      >
+        View
+      </a>
+    </div>
+  </div>
+</div>
+
+
          </div>
          </div>
      </>

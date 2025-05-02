@@ -22,8 +22,8 @@ app.use(express.static(path.join(__dirname, "./client/build")))
 app.use("/api/v1/portfolio", require("./routes/portfolioRoute"));
 
 app.get('*', function(req, res){
-  res.sendFile(path.join(__dirname, "./client/build/index.html"))
-})
+  res.sendFile(path.join(__dirname, "./client/build/index.html"));
+});
 
 //port
 const PORT = process.env.PORT || 8080;

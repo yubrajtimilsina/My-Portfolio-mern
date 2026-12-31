@@ -1,56 +1,105 @@
 .about{
-    margin: 30px 0px;
-    padding : 15px;
-    margin-left: 180px;
-    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    margin: 40px 0;
+    padding: 30px;
+    margin-left: 0; /* Remove fixed left margin for better responsiveness */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Enhanced shadow */
+    border-radius: 10px; /* Rounded corners */
+    background-color: #fff; /* White background */
 }
 
 .about-img img {
     border-radius: 10px;
-    height: 400px;
-    width: 90%;
+    height: 450px; /* Slightly taller image */
+    width: 100%; /* Ensure it takes full width of its container */
+    object-fit: cover; /* Cover the area, cropping if necessary */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
 }
 
 .about-content {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    /* align-items: center; */ /* Removed for left alignment of text */
+    padding-left: 30px; /* Add left padding for text content */
 }
 
-.about-content h1{
-    color: gray;
-    font-family: cursive;
-    border-bottom: 2px solid gray;
-    text-align: center;
+.about-content h1 {
+    /* color: gray; */ /* Use global heading color */
+    /* font-family: cursive; */ /* Use global heading font */
+    /* border-bottom: 2px solid gray; */ /* Use global heading underline */
+    /* text-align: center; */ /* Align left */
+    margin-top: 0; /* Reset top margin */
+    margin-bottom: 15px; /* Add bottom margin */
+    font-size: 2.2rem; /* Specific font size for this section */
+    color: #333;
 }
 
-.about-content p{
-    text-align: justify;
-    padding: 20px;
+.about-content p {
+    text-align: left; /* Align text to the left */
+    padding: 0; /* Remove padding for better control */
+    font-size: 1.1rem; /* Slightly larger paragraph font */
+    color: #555; /* Slightly lighter text color */
 }
 
 /* ======== DARK MODE ========= */
 
 #dark .about {
     box-shadow: none;
-    background-color: rgba(0, 0, 0, 0.15);
-  }
+    background-color: #2a2a3e; /* Darker background in dark mode */
+    color: #e0e0e0; /* Lighter text */
+}
   
-  #dark .about-content h1 {
-    color: #b0a4a4;
-    border-bottom: 2px solid #b0a4a4;
-  }
+#dark .about-content h1 {
+    color: #f4f4f4; /* White heading in dark mode */
+    border-bottom: none; /* Rely on global .section-title::after if used */
+}
 
-  /* ================================ */
+#dark .about-content p {
+    color: #ccc; /* Lighter paragraph text in dark mode */
+}
+
+/* ================================ */
+@media (max-width: 992px) { /* Adjust breakpoint for tablet sizes */
+    .about {
+        margin: 20px 0;
+        padding: 20px;
+    }
+
+    .about-img img {
+        height: 300px;
+        margin-bottom: 20px;
+    }
+
+    .about-content {
+        padding-left: 0;
+    }
+
+    .about-content h1 {
+        font-size: 2rem;
+        text-align: center; /* Center heading on smaller screens */
+    }
+
+    .about-content p {
+        text-align: justify;
+        font-size: 1rem;
+    }
+}
+
 @media (max-width: 600px) {
     .about {
-      margin: 0;
-      padding: 0;
-      margin-top: 20px;
-      width: 100%;
+        margin: 0;
+        padding: 15px;
+        margin-top: 20px;
+        width: 100%;
     }
     .about-content h1 {
       margin-top: 10px;
+      font-size: 1.8rem;
     }
-  }
+    .about-img img {
+        height: 250px;
+    }
+    .about-content p {
+        font-size: 0.9rem;
+    }
+}

@@ -5,19 +5,19 @@ import "./Education.css";
 const Education = () => {
   const educationDetails = [
     {
-      date: "2022 - Present",
-      title: "BSc.CSIT",
-      subtitle: "Prithvi Narayan Campus",
+      date: "Expected Graduation: June 2026",
+      title: "Bachelors of Science in CSIT",
+      subtitle: "Prithvi Narayan Campus (Pokhara, Nepal) - Currently in 7th Semester",
     },
     {
-      date: "2018 - 2021",
-      title: "Computer Science",
-      subtitle: "Spiral Galaxy Secondary School",
+      date: "Graduated: January 2022",
+      title: "2nd Level, Computer Science",
+      subtitle: "SLP College (Pokhara, Nepal)",
     },
     {
-      date: "Batch:2018",
-      title: "SEE",
-      subtitle: "Bal Mandir Secondary School",
+      date: "Graduated: January 2020",
+      title: "School Leaving Certificate (SLC/SEE)",
+      subtitle: "Bal Manik SCollege (Pokhara, Nepal)",
     },
   ];
 

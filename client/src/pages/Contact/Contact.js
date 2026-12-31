@@ -8,8 +8,10 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    msg: ''
+    message: '' // Changed from 'msg' to 'message'
   });
+  const [formMessage, setFormMessage] = useState({ type: '', text: '' });
+  const [isSending, setIsSending] = useState(false);
 
   // Handle form data changes
   const handleInputChange = (e) => {
@@ -23,25 +25,31 @@ const Contact = () => {
   // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault(); // Prevent page reload on submit
-    
+
+    setFormMessage({ type: '', text: '' }); // Clear previous messages
+    setIsSending(true);
+
     try {
-      const response = await fetch('/api/send-email', {
+      const response = await fetch('/api/contact', { // Updated API endpoint
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData),
       });
-      
+
       const result = await response.json();
       if (result.success) {
-        alert('Message sent successfully!');
-        setFormData({ name: '', email: '', msg: '' }); // Reset form after successful submission
+        setFormMessage({ type: 'success', text: result.message });
+        setFormData({ name: '', email: '', message: '' }); // Reset form after successful submission
       } else {
-        alert('There was an issue sending the message.');
+        setFormMessage({ type: 'error', text: result.message || 'An unexpected error occurred.' });
       }
     } catch (error) {
-      alert('Error: ' + error.message);
+      console.error('Error:', error);
+      setFormMessage({ type: 'error', text: 'Failed to send message. Please check your network connection.' });
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -84,39 +92,63 @@ const Contact = () => {
                 <small className="or text-center">OR</small>
                 <div className="line" />
               </div>
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} aria-label="Send a message">
                 <div className="row px-3">
+                  <label className="visually-hidden" htmlFor="contact-name">Your name</label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
                     placeholder="Enter your Name"
                     value={formData.name}
                     onChange={handleInputChange}
                     className="mb-3"
+                    autoComplete="name"
+                    required
                   />
                 </div>
                 <div className="row px-3">
+                  <label className="visually-hidden" htmlFor="contact-email">Your email</label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     placeholder="Enter your Email Address"
                     value={formData.email}
                     onChange={handleInputChange}
                     className="mb-3"
+                    autoComplete="email"
+                    required
                   />
                 </div>
                 <div className="row px-3">
+                  <label className="visually-hidden" htmlFor="contact-message">Your message</label>
                   <textarea
-                    name="msg"
+                    id="contact-message"
+                    name="message" // Changed from 'msg' to 'message'
                     placeholder="Write your Message"
-                    value={formData.msg}
+                    value={formData.message}
                     onChange={handleInputChange}
                     className="mb-3"
+                    rows="5"
+                    maxLength="2000"
+                    required
                   />
                 </div>
                 <div className="row px-3">
-                  <button className='button' type='submit'>SEND MESSAGE</button>
+                  <button className='button' type='submit' disabled={isSending}>
+                    {isSending ? "SENDING..." : "SEND MESSAGE"}
+                  </button>
                 </div>
+                {formMessage.text && (
+                  <div
+                    className={`alert mt-3 alert-${formMessage.type === 'success' ? 'success' : 'danger'}`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {formMessage.text}
+                  </div>
+                )}
               </form>
             </div>
           </div>

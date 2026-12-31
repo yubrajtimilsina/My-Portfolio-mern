@@ -1,0 +1,146 @@
+.portfolio-app {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.portfolio-main {
+  --nav-rail-width: 88px;
+  width: calc(100vw - 120px);
+  max-width: 1120px;
+  margin-left: 104px;
+  padding-bottom: 2rem;
+}
+
+.portfolio-main > section,
+.portfolio-main > div {
+  scroll-margin-top: 5rem;
+}
+
+.portfolio-main .container {
+  width: 100%;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.portfolio-main .about,
+.portfolio-main .education,
+.portfolio-main .techstack,
+.portfolio-main .project,
+.portfolio-main .work,
+.portfolio-main .certificates-section,
+.portfolio-main .contact {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.7rem;
+  color: var(--text-primary);
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  text-align: center;
+}
+
+.section-title::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 3.2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.section-sub-title {
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.portfolio-footer {
+  margin-left: 88px;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.portfolio-footer p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 1000;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(19, 135, 129, 0.28);
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.back-to-top:hover {
+  background: var(--accent-strong);
+  transform: translateY(-3px);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  .portfolio-main {
+    width: calc(100vw - 120px);
+  }
+}
+
+@media (min-width: 1400px) {
+  .portfolio-main {
+    margin-left: calc(50vw - 516px);
+  }
+}
+
+@media (max-width: 600px) {
+  .portfolio-main {
+    width: calc(100% - 2rem);
+    margin: 0 auto;
+    padding-bottom: 1rem;
+  }
+
+  .portfolio-main > section,
+  .portfolio-main > div {
+    scroll-margin-top: 5rem;
+  }
+
+  .portfolio-main .about,
+  .portfolio-main .education,
+  .portfolio-main .techstack,
+  .portfolio-main .project,
+  .portfolio-main .work,
+  .portfolio-main .certificates-section,
+  .portfolio-main .contact {
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .portfolio-footer {
+    margin-left: 0;
+  }
+}

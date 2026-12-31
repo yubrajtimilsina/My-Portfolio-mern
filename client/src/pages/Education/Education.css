@@ -1,33 +1,35 @@
 .education {
-  padding: 80px 10px;
-  margin-left: 140px;
-  background-color: rgba(128, 128, 128, 0.101);
+  padding: 60px 0; /* Consistent padding */
+  margin-left: 0; /* Remove fixed left margin */
+  background-color: #f8f8f8; /* Lighter background for the section */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Subtle shadow */
 }
 
 .education hr {
-  color: #138781;
-  width: 400px;
-  margin: 10px auto;
+  color: #007bff; /* Primary color for the HR */
+  width: 100px; /* Shorter HR for cleaner look */
+  margin: 15px auto 30px auto; /* Adjusted margins */
+  border-top: 2px solid #007bff; /* Thicker, solid line */
 }
 
 .education h2 {
-  font-weight: bold;
-  color: gray;
-  text-align: center;
-  margin-bottom: 20px;
+  /* font-weight: bold; */ /* Already set by global H2 */
+  /* color: gray; */ /* Use global heading color */
+  /* text-align: center; */ /* Already set by global H2 */
+  margin-bottom: 10px; /* Adjusted margin */
 }
 
 .timeline {
   position: relative;
   margin: 0 auto;
   padding: 20px 0;
-  max-width: 800px;
+  max-width: 900px; /* Wider timeline */
 }
 
 .timeline-item {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 20px;
+  margin-bottom: 30px; /* Increased spacing between items */
   position: relative;
 }
 
@@ -36,71 +38,172 @@
   position: absolute;
   width: 4px;
   height: 100%;
-  background: #138781;
-  left: 15px;
+  background: #007bff; /* Primary color for timeline line */
+  left: 20px; /* Adjusted position */
   top: 0;
   z-index: 1;
+  border-radius: 2px;
 }
 
 .timeline-icon {
-  background-color: #138781;
+  background-color: #007bff; /* Primary color for icon background */
   color: white;
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 45px; /* Slightly larger icon */
+  height: 45px; /* Slightly larger icon */
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 15px;
+  margin-right: 25px; /* Increased margin */
   z-index: 2;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.4); /* Subtle shadow for icon */
 }
 
 .timeline-content {
-  background: white;
-  padding: 15px;
+  background: #fff; /* White background for content card */
+  padding: 20px 25px; /* Adjusted padding */
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Enhanced shadow */
   width: 100%;
+  transition: all 0.3s ease-in-out;
+}
+
+.timeline-content:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .timeline-date {
-  font-weight: bold;
-  color: #666;
+  font-weight: 600; /* Slightly bolder */
+  color: #007bff; /* Primary color for date */
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 8px; /* Adjusted margin */
+  font-size: 0.95rem;
 }
 
 .timeline-title {
   font-weight: bold;
-  color: #138781;
+  color: #333; /* Darker title color */
   margin: 0;
+  font-size: 1.25rem;
 }
 
 .timeline-subtitle {
-  color: #1e1e2c;
-  margin: 5px 0 0;
+  color: #555; /* Slightly darker subtitle color */
+  margin: 8px 0 0; /* Adjusted margin */
+  font-size: 1.05rem;
 }
-
 
 /* ========= DARK MODE ============ */
 
 #dark .education {
-  background-color: rgba(255, 255, 255, 0.095);
+  background-color: #2a2a3e; /* Darker background */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
 }
 
+#dark .education hr {
+    border-top-color: #8aff8a;
+}
+
+#dark .timeline-item::before {
+    background: #8aff8a;
+}
+
+#dark .timeline-icon {
+    background-color: #8aff8a;
+    box-shadow: 0 2px 5px rgba(138, 255, 138, 0.4);
+    color: #1a1a2e; /* Dark icon in dark mode */
+}
+
+#dark .timeline-content {
+    background: #3a3a50;
+    color: #e0e0e0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+#dark .timeline-content:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#dark .timeline-date {
+    color: #8aff8a;
+}
+
+#dark .timeline-title {
+    color: #f4f4f4;
+}
+
+#dark .timeline-subtitle {
+    color: #ccc;
+}
 
 /* ========================== */
+@media (max-width: 768px) {
+    .education {
+        padding: 40px 0;
+    }
+    .education hr {
+        width: 80px;
+    }
+    .timeline {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+    .timeline-item {
+        margin-bottom: 25px;
+    }
+    .timeline-item::before {
+        left: 10px;
+    }
+    .timeline-icon {
+        margin-right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+    .timeline-content {
+        padding: 15px 20px;
+    }
+    .timeline-title {
+        font-size: 1.15rem;
+    }
+    .timeline-subtitle {
+        font-size: 1rem;
+    }
+}
+
 @media (max-width: 600px) {
   .education {
     margin: 0;
-    padding: 0;
+    padding: 20px 0;
     margin-top: 30px;
   }
   .education h2 {
-    padding-top: 20px;
+    padding-top: 15px;
+    font-size: 1.8rem;
   }
   .education hr {
-    width: 280px;
-    margin-bottom: 10px;
+    width: 60px;
+    margin-bottom: 15px;
+  }
+  .timeline-item{
+      margin-bottom: 20px;
+  }
+  .timeline-icon{
+      width: 35px;
+      height: 35px;
+      font-size: 0.9rem;
+  }
+  .timeline-item::before{
+      left: 7px;
+  }
+  .timeline-content{
+      padding: 12px 15px;
+  }
+  .timeline-title{
+      font-size: 1.05rem;
+  }
+  .timeline-subtitle{
+      font-size: 0.95rem;
   }
 }

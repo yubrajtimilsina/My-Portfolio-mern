@@ -9,7 +9,7 @@ const Layout = () => {
 
     //change toggle
     const handleToggle = () =>{
-        setToggle(!toggle)
+        setToggle((isExpanded) => !isExpanded)
     } 
 
   return (
@@ -17,12 +17,17 @@ const Layout = () => {
     <div className='sidebar-section'>
         <div className={toggle? 'sidebar-toggle sidebar' : 'sidebar'}>
             <div className='sidebar-toggle-icons'>
-                
-                <p onClick={handleToggle}>
+                <button
+                    className="sidebar-toggle-button"
+                    type="button"
+                    aria-label={toggle ? "Collapse desktop navigation" : "Expand desktop navigation"}
+                    aria-expanded={toggle}
+                    onClick={handleToggle}
+                >
                     {
-                        toggle? (<AiOutlineDoubleLeft size={30} />) : (<AiOutlineDoubleRight size={30} />)
+                        toggle? (<AiOutlineDoubleLeft size={22} />) : (<AiOutlineDoubleRight size={22} />)
                     }
-                </p>
+                </button>
             </div>
             <Menus toggle={toggle} />
         </div>

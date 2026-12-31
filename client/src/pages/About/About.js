@@ -13,18 +13,7 @@ const About = () => {
             <div className='col-md-6 col-xl-6 col-lg-6 col-xs-12 about-content'>
                 <h1>About me</h1>
                 <p>
-  I am a passionate and dedicated BSc CSIT student currently in the 6th semester 
-  at Tribhuvan University. With a strong enthusiasm for technology and problem-solving, 
-  I have developed skills in programming languages like C and C++, web development 
-  technologies such as HTML, CSS, JavaScript, PHP, and the MERN stack, and database 
-  management systems including SQL, MySQL, and PostgreSQL. My creativity extends to 
-  graphic and UI/UX design.
-
-  I have worked on projects such as a food ordering app in Figma, a coffee shop website 
-  using HTML, CSS, and PHP, and a MERN stack-based e-commerce project called Digital Dokan. 
-  My academic achievements include certifications in React.js, JavaScript, and graphic/web 
-  design. Based in Pokhara, Nepal, I am an effective team player eager to make a meaningful 
-  impact in the field of technology.
+  Enthusiastic CSIT student and aspiring web developer with a strong foundation in front-end and back-end technologies like React, Node.js, and MongoDB. Passionate about learning new technologies and applying my skills to build dynamic, user-friendly web applications.
 </p>
 
 

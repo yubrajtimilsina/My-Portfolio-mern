@@ -3,12 +3,34 @@ import Book from "../../images/book.png";
 import "./Projects.css";
 
 const projects = [
-  {
-    name: "Shopping Website",
+ {
+  name: "Shoe Store E-commerce Website",
+  category: ["Full-stack",  "Group-Project"],
+  description: "A full-stack shopping platform featuring a customer storefront, backend API, and a separate admin dashboard for managing products and orders.",
+  image: "https://static.vecteezy.com/system/resources/previews/012/335/181/non_2x/mobile-shopping-concept-a-man-and-a-woman-buy-things-in-the-online-store-through-a-big-smartphone-e-commerce-and-online-shopping-illustration-in-flat-style-vector.jpg",
+  technologies: ["Node.js", "Express", "React", "MongoDB", "Next.js", "Tailwind CSS"],
+  links: [
+    {
+      name: "Frontend",
+      url: "https://github.com/yubrajtimilsina/nike-frontend",
+    },
+    {
+      name: "Backend",
+      url: "https://github.com/yubrajtimilsina/nike-backend",
+    },
+    {
+      name: "Admin Panel",
+      url: "https://github.com/yubrajtimilsina/admin-panel",
+    },
+  ],
+},
+{
+    name: "Code Practice Platform",
     category: "Full-stack",
-    description: "An e-commerce project built around the MERN stack.",
-    image: "https://static.vecteezy.com/system/resources/previews/012/335/181/non_2x/mobile-shopping-concept-a-man-and-a-woman-buy-things-in-the-online-store-through-a-big-smartphone-e-commerce-and-online-shopping-illustration-in-flat-style-vector.jpg",
-    technologies: ["Node.js", "Express", "React", "MongoDB"],
+    description: "A full-stack online coding practice platform designed to help developers improve their programming skills by solving coding challenges in multiple programming languages. The platform includes a frontend interface, backend API, and Judge0 execution environment for compiling and executing submitted code.",
+    image: "https://th.bing.com/th/id/OIP.8V8e-RSRnHtMgLGHViNCaAHaE8?w=255&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+    technologies: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "Monaco Editor", "Docker", "Judge0"],
+    link: "https://github.com/yubrajtimilsina/Code_practice_website",
   },
   {
     name: "Bookstore Application",
@@ -32,6 +54,16 @@ const projects = [
     description: "A pet adoption platform concept using the MERN stack.",
     image: "https://img.freepik.com/free-vector/pet-adoption-concept-illustration_114360-7050.jpg",
     technologies: ["React", "Node.js", "Express", "MongoDB"],
+    links: [
+    {
+      name: "Frontend",
+      url: "https://github.com/yubrajtimilsina/PetAdaption_Frontend",
+    },
+    {
+      name: "Backend",
+      url: "https://github.com/yubrajtimilsina/PetAdaption_Backend",
+    },
+    ],
   },
 ];
 
@@ -77,20 +109,34 @@ const Projects = () => {
                   <li key={technology}>{technology}</li>
                 ))}
               </ul>
-              {project.link ? (
-                <a
-                  className="project-link"
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View project <span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <span className="project-link project-link-disabled">
-                  Project link coming soon
-                </span>
-              )}
+              {project.links ? (
+  <div className="project-links">
+    {project.links.map((item) => (
+      <a
+        key={item.name}
+        className="project-link"
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {item.name} <span aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+) : project.link ? (
+  <a
+    className="project-link"
+    href={project.link}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View project <span aria-hidden="true">↗</span>
+  </a>
+) : (
+  <span className="project-link project-link-disabled">
+    Project link coming soon
+  </span>
+)}
             </div>
           </article>
         ))}

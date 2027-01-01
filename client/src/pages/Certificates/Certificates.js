@@ -3,6 +3,11 @@ import './Certificates.css';
 import { FaAward } from 'react-icons/fa';
 
 const certificates = [
+   {
+    title: "Full-Stack Development",
+    organization: "Samarth Technical Research and Innovations Pvt. Ltd. (SATRI) · On-site",
+    description: "Practical experience building full-stack applications with MongoDB, Express, React,Tailwind CSS and Node.js.",
+  },
   {
     title: "Web Development Internship",
     organization: "Digital Pathshala · Remote",

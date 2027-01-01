@@ -32,7 +32,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <p className="home-eyebrow"><span /> CSIT student · Full-stack developer</p>
+          <p className="home-eyebrow"><span /> CSIT Passout student · Full-stack developer</p>
           <h1 id="home-title">
             Hi, I’m <span>Yubraj Timilsina</span>
           </h1>
